@@ -2642,6 +2642,7 @@ function App() {
             focusOnClick
             draggable
             parallax={0.94}
+            desktopPitchScale={0.015}
             stretch={0.5}
             fadeColor="#000000"
             depthFade={0.55}

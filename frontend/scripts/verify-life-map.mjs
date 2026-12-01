@@ -29,6 +29,8 @@ assert.ok(carousel.includes('className={`home-mode-card') && homeCarousel.includ
 assert.match(homeCarousel, /preset="panorama"[\s\S]*cardWidth=\{300\}[\s\S]*aspectRatio=\{0\.78\}[\s\S]*autoplay="drift"/);
 assert.match(homeCarousel, /speed=\{4\}/, 'Home drift uses 4 degrees per second instead of 14');
 assert.match(homeCarousel, /swipeCoastCards=\{0\.35\}/, 'Home keeps a firm limit on post-swipe carry');
+assert.match(homeCarousel, /parallax=\{0\.94\}\s+desktopPitchScale=\{0\.015\}/, 'Home damps vertical motion for a desktop pointer without changing the base parallax');
+assert.match(carousel, /desktopPointer\?\.matches \? s\.desktopPitchScale : 1/, 'Touch-primary devices keep the existing pitch scale');
 assert.ok(homeCarousel.includes('home-carousel-rotation-icon') && homeCarousel.includes('viewBox="0 0 24 24"'), 'Rotation uses font-independent media icons');
 assert.equal((homeCarousel.match(/width="5" height="16"/g) ?? []).length, 2, 'Pause has two bold filled bars');
 assert.ok(!homeCarousel.includes('Ⅱ'), 'Pause never renders as a Roman numeral');

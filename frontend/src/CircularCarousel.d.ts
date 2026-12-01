@@ -37,6 +37,7 @@ export default function CircularCarousel(props: {
   focusOnClick?: boolean;
   draggable?: boolean;
   parallax?: number;
+  desktopPitchScale?: number;
   stretch?: number;
   fadeColor?: string;
   depthFade?: number;
