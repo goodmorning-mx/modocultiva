@@ -119,6 +119,7 @@ const CircularCarousel = ({
   pauseOnHover = true,
   focusOnClick = true,
   parallax = 0.3,
+  desktopPitchScale = 1,
   stretch = 0.5,
   depthFade = 0.55,
   fadeColor = '#000000',
@@ -226,6 +227,7 @@ const CircularCarousel = ({
     snap,
     pauseOnHover,
     parallax: reduced ? 0 : clamp(parallax, 0, 1),
+    desktopPitchScale: clamp(desktopPitchScale, 0, 1),
     stretch: reduced ? 0 : clamp(stretch, 0, 1),
     depthFade: clamp(depthFade, 0, 1),
     reduced
@@ -251,6 +253,7 @@ const CircularCarousel = ({
     const ring = ringRef.current;
     if (!root || !stage || !camera || !ring) return undefined;
     const state = stateRef.current;
+    const desktopPointer = window.matchMedia?.('(hover: hover) and (pointer: fine)');
     let raf = 0;
     let visible = true;
 
@@ -397,7 +400,10 @@ const CircularCarousel = ({
 
       const ease = 1 - Math.exp(-dt / 0.35);
       const aimYaw = state.pointer.inside ? state.pointer.x * s.parallax * 9 : 0;
-      const aimPitch = state.pointer.inside ? -state.pointer.y * s.parallax * 6 : 0;
+      // Dampen only the desktop camera's vertical response. Touch gestures and
+      // horizontal perspective still use the existing motion settings.
+      const pitchScale = desktopPointer?.matches ? s.desktopPitchScale : 1;
+      const aimPitch = state.pointer.inside ? -state.pointer.y * s.parallax * 6 * pitchScale : 0;
       state.yaw += (aimYaw - state.yaw) * ease;
       state.pitch += (aimPitch - state.pitch) * ease;
       if (Math.abs(aimYaw - state.yaw) > 0.01 || Math.abs(aimPitch - state.pitch) > 0.01) busy = true;
@@ -525,6 +531,7 @@ const CircularCarousel = ({
     };
     root.addEventListener('wheel', onWheel, { passive: false });
     document.addEventListener('visibilitychange', onVisibility);
+    desktopPointer?.addEventListener?.('change', wake);
 
     measure();
     render(settingsRef.current, performance.now());
@@ -537,6 +544,7 @@ const CircularCarousel = ({
       clearTimeout(state.wheelTimer);
       root.removeEventListener('wheel', onWheel);
       document.removeEventListener('visibilitychange', onVisibility);
+      desktopPointer?.removeEventListener?.('change', wake);
     };
   }, []);
 
